@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALEHOST - Minecraft Hosting</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d18;
+ color:white;
+}
+header{
+ background:#111b2d;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:27px;
+ font-weight:bold;
+ color:#39e6a1;
+}
+main{
+ max-width:850px;
+ margin:35px auto;
+ padding:20px;
+}
+.card{
+ background:#142137;
+ padding:25px;
+ border-radius:15px;
+ margin-bottom:20px;
+}
+h1{color:#39e6a1}
+input,select{
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border:0;
+ border-radius:8px;
+ background:#263750;
+ color:white;
+}
+button{
+ width:100%;
+ padding:14px;
+ background:#39e6a1;
+ color:#07130e;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.server{
+ padding:15px;
+ background:#20314b;
+ border-radius:10px;
+ margin-top:12px;
+}
+small{color:#aabbd0}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">HALEHOST 🚀</div>
+ <div>Dashboard</div>
+</header>
+
+<main>
+
+<div class="card">
+ <h1>Welcome to HALEHOST</h1>
+ <p>Your Minecraft Hosting Dashboard</p>
+ <small>Create and manage your servers.</small>
+</div>
+
+<div class="card">
+ <h2>Create Server</h2>
+
+ <label>Server Name</label>
+ <input id="name" placeholder="My Minecraft Server">
+
+ <label>Edition</label>
+ <select id="edition">
+  <option>Java</option>
+  <option>Bedrock</option>
+ </select>
+
+ <label>Version</label>
+ <select id="version">
+  <option>1.21.4</option>
+  <option>1.21.3</option>
+  <option>1.20.4</option>
+ </select>
+
+ <label>Access</label>
+ <select id="access">
+  <option>All</option>
+  <option>Premium</option>
+ </select>
+
+ <button onclick="createServer()">Create Server</button>
+</div>
+
+<div class="card">
+ <h2>My Servers</h2>
+ <div id="servers">No servers created yet.</div>
+</div>
+
+</main>
+
+<script>
+function createServer(){
+
+ const name=document.getElementById("name").value.trim();
+ const edition=document.getElementById("edition").value;
+ const version=document.getElementById("version").value;
+ const access=document.getElementById("access").value;
+
+ if(!name){
+  alert("Please enter server name!");
+  return;
+ }
+
+ const server=document.createElement("div");
+ server.className="server";
+
+ const heading=document.createElement("h3");
+ heading.textContent=name;
+
+ const details=document.createElement("p");
+ details.textContent=edition+" | "+version+" | "+access;
+
+ const status=document.createElement("small");
+ status.textContent="Demo Created";
+
+ server.append(heading,details,status);
+
+ const list=document.getElementById("servers");
+
+ if(list.textContent==="No servers created yet."){
+  list.textContent="";
+ }
+
+ list.appendChild(server);
+
+ document.getElementById("name").value="";
+}
+</script>
+
+</body>
+</html>
